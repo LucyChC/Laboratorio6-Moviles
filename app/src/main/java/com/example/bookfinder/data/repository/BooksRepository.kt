@@ -8,7 +8,7 @@ class BooksRepository {
     suspend fun searchBooks(query: String): List<BookItem> {
         val response = RetrofitClient.api.searchBooks(
             query = query,
-            apiKey = "AIzaSyBoVEXkm3kh5oJUvYXVwnR7L-TJFAN8rXE"
+            apiKey = BuildConfig.GOOGLE_BOOKS_API_KEY
         )
 
         return response.items ?: emptyList()
